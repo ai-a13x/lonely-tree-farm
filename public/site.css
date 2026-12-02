@@ -51,6 +51,7 @@ h1,h2,h3{font-weight:400}
 .family-photos img{width:100%;height:420px;object-fit:cover;display:block;border:6px solid var(--paper)}
 .family-photos .pond{object-position:center 40%}
 .family-photos .claire{grid-column:span 2;height:460px;object-position:center 30%}
+.family-photos .amy{grid-column:span 2;height:460px;object-position:center 60%}
 .tucker{position:relative}
 .badge{position:absolute;right:-14px;top:-20px;width:112px;height:112px;border-radius:50%;background:var(--mustard);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(10deg)}
 .badge span{font:700 13px/1.1 var(--cond);letter-spacing:.1em;margin-top:4px}
@@ -130,7 +131,7 @@ dialog input,dialog textarea{width:100%;font:18px Barlow,system-ui,sans-serif;pa
   .baron{gap:32px}
   .baron-photo img{transform:rotate(-1deg)}
   .family-photos img{height:300px}
-  .family-photos .claire{height:300px}
+  .family-photos .claire,.family-photos .amy{height:300px}
   .badge{right:-6px;top:-14px;width:96px;height:96px}
   .marquee{font-size:13px}
   .btn{font-size:20px}
