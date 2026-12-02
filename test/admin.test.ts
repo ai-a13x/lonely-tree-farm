@@ -1,3 +1,4 @@
+import { env } from 'cloudflare:test';
 import { generateKeyPair } from 'jose';
 import { describe, expect, it } from 'vitest';
 import { addListing, adminHeaders, buyer, call, listing, post, rows, signToken, testEnv } from './helpers';
@@ -49,6 +50,27 @@ describe('reservation status', () => {
     expect((await adminPost(`/api/admin/reservations/${row.id}/status`, { status: 'cancelled' })).status).toBe(200);
     expect((await listing(id))?.remaining).toBe(4);
     expect((await rows())[0]?.status).toBe('cancelled');
+  });
+
+  it('cancelling a half or whole puts all its quarters back', async () => {
+    const id = await addListing(8);
+    await post('/api/reserve', { ...buyer, size: 'half', listing_id: id });
+    await post('/api/reserve', { ...buyer, size: 'whole', listing_id: id });
+    expect((await listing(id))?.remaining).toBe(2);
+    const [half, whole] = await rows();
+    await adminPost(`/api/admin/reservations/${whole!.id}/status`, { status: 'cancelled' });
+    expect((await listing(id))?.remaining).toBe(6);
+    await adminPost(`/api/admin/reservations/${half!.id}/status`, { status: 'cancelled' });
+    expect((await listing(id))?.remaining).toBe(8);
+  });
+
+  it('cancelling an older reservation with no size puts one back', async () => {
+    const id = await addListing(4, 2);
+    await env.DB.prepare("INSERT INTO reservations (listing_id, kind, name, phone) VALUES (?, 'reservation', 'Old', '5025550142')").bind(id).run();
+    const [row] = await rows();
+    expect(row?.size).toBeNull();
+    await adminPost(`/api/admin/reservations/${row!.id}/status`, { status: 'cancelled' });
+    expect((await listing(id))?.remaining).toBe(3);
   });
 
   it('cancelling a waiting list entry does not touch stock', async () => {

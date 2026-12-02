@@ -103,6 +103,15 @@ dialog h2{margin:0 0 8px;font:30px var(--slab)}
 dialog label{display:block;margin:14px 0 4px;font:700 17px var(--cond);letter-spacing:.1em;text-transform:uppercase}
 .opt{font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
 dialog input,dialog textarea{width:100%;font:18px Barlow,system-ui,sans-serif;padding:11px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.sizes{border:0;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.sizes legend{padding:0;margin:0 0 8px;font:700 17px var(--cond);letter-spacing:.1em;text-transform:uppercase}
+dialog label.size{display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;min-height:52px;border:2px solid var(--ink);background:#fff;cursor:pointer;font:inherit;letter-spacing:0;text-transform:none}
+dialog label.size input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--red)}
+label.size b{display:block;font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.06em}
+label.size small{display:block;font-size:15px;color:var(--muted)}
+label.size small:empty{display:none}
+label.size:has(input:checked){background:var(--mustard);box-shadow:4px 4px 0 var(--ink)}
+label.size:has(input:checked) small{color:var(--ink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .error{color:var(--red);font-weight:600;margin:12px 0 0;min-height:0}
 .error:empty{display:none}

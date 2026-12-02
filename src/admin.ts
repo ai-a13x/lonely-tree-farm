@@ -1,6 +1,6 @@
 import type { Env } from './env';
 import { json, readJson } from './http';
-import { canTransition, isStatus, parseListing, type Listing, type Reservation, type Status } from './model';
+import { canTransition, isStatus, parseListing, QUARTERS, type Listing, type Reservation, type Size, type Status } from './model';
 
 type Handler = (req: Request, env: Env, id: number) => Promise<Response>;
 
@@ -68,9 +68,9 @@ const adjustStock: Handler = async (req, env, id) => {
 const setStatus: Handler = async (req, env, id) => {
   const to = ((await readJson(req)) as { status?: unknown } | undefined)?.status;
   if (!isStatus(to)) return json({ error: 'Invalid status' }, 400);
-  const row = await env.DB.prepare('SELECT status, kind, listing_id FROM reservations WHERE id = ?')
+  const row = await env.DB.prepare('SELECT status, kind, size, listing_id FROM reservations WHERE id = ?')
     .bind(id)
-    .first<{ status: Status; kind: string; listing_id: number }>();
+    .first<{ status: Status; kind: string; size: Size | null; listing_id: number }>();
   if (!row) return json({ error: 'Not found' }, 404);
   if (!canTransition(row.status, to)) return json({ error: `Cannot change ${row.status} to ${to}` }, 409);
   const statements = [
@@ -78,7 +78,8 @@ const setStatus: Handler = async (req, env, id) => {
   ];
   if (to === 'cancelled' && row.kind === 'reservation') {
     statements.push(
-      env.DB.prepare('UPDATE listings SET remaining = MIN(total, remaining + 1) WHERE id = ? AND changes() = 1').bind(row.listing_id),
+      env.DB.prepare('UPDATE listings SET remaining = MIN(total, remaining + ?) WHERE id = ? AND changes() = 1')
+        .bind(row.size ? QUARTERS[row.size] : 1, row.listing_id),
     );
   }
   const [changed] = await env.DB.batch(statements);

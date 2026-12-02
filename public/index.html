@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lonely Tree Farm | Half and quarter cows, La Grange, Kentucky</title>
-<meta name="description" content="Grass-fed beef raised by the Babey family in La Grange, Kentucky. Reserve a half or a quarter cow online. Nothing to pay until Alex calls.">
+<title>Lonely Tree Farm | Whole, half and quarter cows, La Grange, Kentucky</title>
+<meta name="description" content="Grass-fed beef raised by the Babey family in La Grange, Kentucky. Reserve a whole, half or quarter cow online. Nothing to pay until Alex calls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
 <div class="page">
 
-<div class="marquee" aria-hidden="true">HALF COWS &#183; QUARTER COWS &#183; GRASS-FED &#183; LA GRANGE, KENTUCKY &#183; FAMILY RAISED &#183; HALF COWS &#183; QUARTER COWS &#183; GRASS-FED &#183; LA GRANGE, KENTUCKY &#183; FAMILY RAISED &#183; HALF COWS &#183; QUARTER COWS</div>
+<div class="marquee" aria-hidden="true">WHOLE COWS &#183; HALF COWS &#183; QUARTER COWS &#183; GRASS-FED &#183; LA GRANGE, KENTUCKY &#183; FAMILY RAISED &#183; WHOLE COWS &#183; HALF COWS &#183; QUARTER COWS &#183; GRASS-FED &#183; LA GRANGE, KENTUCKY &#183; FAMILY RAISED</div>
 
 <header class="wrap site-header">
   <a class="brand" href="#top">LONELY TREE FARM</a>
@@ -32,7 +32,7 @@
     <p class="eyebrow">La Grange, Kentucky</p>
     <h1>LONELY TREE FARM</h1>
     <p class="tagline">Reserve your half cow today.</p>
-    <p class="lede">Grass-fed beef raised by the Babey family. We sell halves and quarters a few at a time. Reserve one here and we'll call you to sort the rest.</p>
+    <p class="lede">Grass-fed beef raised by the Babey family. We sell whole, half and quarter cows a few at a time. Reserve one here and we'll call you to sort the rest.</p>
     <div class="actions">
       <a class="btn btn-mustard" href="#available">See what's available</a>
       <a class="btn btn-outline" href="#how">How it works</a>
@@ -85,7 +85,7 @@
   <div class="wrap how">
     <h2>HOW A SHARE REACHES YOUR FREEZER</h2>
     <ol>
-      <li><span class="n">1</span><h3>Reserve your share</h3><p>Pick a half or a quarter and leave your name and number. It's held for you straight away.</p></li>
+      <li><span class="n">1</span><h3>Reserve your share</h3><p>Pick a whole, half or quarter cow and leave your name and number. It's held for you straight away.</p></li>
       <li><span class="n">2</span><h3>Alex calls</h3><p>He gets in touch to agree the price, the cuts and the timing.</p></li>
       <li><span class="n">3</span><h3>Collect your beef</h3><p>Pick up from the farm or arrange delivery. Bring a cooler. Bring two.</p></li>
     </ol>
@@ -122,6 +122,12 @@
   <form id="reserve-form" novalidate>
     <h2 id="reserve-title">Reserve</h2>
     <p id="reserve-intro" class="dlg-intro"></p>
+    <fieldset class="sizes" id="f-size">
+      <legend>How much would you like?</legend>
+      <label class="size"><input type="radio" name="size" value="whole"><span><b>Whole cow</b><small id="size-whole-note"></small></span></label>
+      <label class="size"><input type="radio" name="size" value="half"><span><b>Half cow</b><small id="size-half-note"></small></span></label>
+      <label class="size"><input type="radio" name="size" value="quarter"><span><b>Quarter cow</b><small id="size-quarter-note"></small></span></label>
+    </fieldset>
     <label for="f-name">Your name</label>
     <input id="f-name" name="name" autocomplete="name" maxlength="100" required>
     <label for="f-phone">Phone number</label>

@@ -59,6 +59,6 @@ export async function addListing(total: number, remaining = total, extra: Record
 }
 
 export const listing = (id: number) => env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(id).first<{ remaining: number }>();
-export const rows = () => env.DB.prepare('SELECT * FROM reservations ORDER BY id').all<{ id: number; kind: string; status: string }>().then((r) => r.results);
+export const rows = () => env.DB.prepare('SELECT * FROM reservations ORDER BY id').all<{ id: number; kind: string; status: string; size: string | null }>().then((r) => r.results);
 
-export const buyer = { name: 'Jane Smith', phone: '502 555 0142', email: 'jane@example.com', note: 'Saturdays', website: '' };
+export const buyer = { size: 'quarter', name: 'Jane Smith', phone: '502 555 0142', email: 'jane@example.com', note: 'Saturdays', website: '' };

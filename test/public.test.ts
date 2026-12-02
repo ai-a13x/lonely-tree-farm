@@ -34,6 +34,33 @@ describe('reserving', () => {
     expect(await rows()).toMatchObject([{ kind: 'waitlist' }]);
   });
 
+  it('takes 4 quarters for a whole cow and 2 for a half', async () => {
+    const id = await addListing(8);
+    await post('/api/reserve', { ...buyer, size: 'whole', listing_id: id });
+    expect((await listing(id))?.remaining).toBe(4);
+    await post('/api/reserve', { ...buyer, size: 'half', listing_id: id });
+    expect((await listing(id))?.remaining).toBe(2);
+    expect((await rows()).map((r) => [r.kind, r.size])).toEqual([['reservation', 'whole'], ['reservation', 'half']]);
+  });
+
+  it('waitlists a size that no longer fits, but still sells what does', async () => {
+    const id = await addListing(8, 1);
+    const half = await post('/api/reserve', { ...buyer, size: 'half', listing_id: id });
+    expect(await half.json()).toEqual({ ok: true, kind: 'waitlist' });
+    expect((await listing(id))?.remaining).toBe(1);
+    const quarter = await post('/api/reserve', { ...buyer, size: 'quarter', listing_id: id });
+    expect(await quarter.json()).toEqual({ ok: true, kind: 'reservation' });
+    expect((await listing(id))?.remaining).toBe(0);
+  });
+
+  it('rejects a missing or unknown size with 400', async () => {
+    const id = await addListing(4);
+    const { size: _, ...noSize } = buyer;
+    expect((await post('/api/reserve', { ...noSize, listing_id: id })).status).toBe(400);
+    expect((await post('/api/reserve', { ...buyer, size: 'eighth', listing_id: id })).status).toBe(400);
+    expect(await rows()).toEqual([]);
+  });
+
   it('pretends to succeed on a honeypot hit and stores nothing', async () => {
     const id = await addListing(4);
     sent.length = 0;
@@ -82,12 +109,13 @@ describe('GET /api/listings', () => {
 });
 
 describe('alert email', () => {
-  it('names the share and buyer and says what is left', () => {
-    const raw = buildAlert('a@example.com', { ...buyer, listing_id: 1 }, 'reservation', { name: 'The Half', remaining: 3, total: 4 }).asRaw();
+  it('names the size, listing and buyer and says what is left', () => {
+    const raw = buildAlert('a@example.com', { ...buyer, size: 'half', listing_id: 1 }, 'reservation', { name: 'Spring beef', remaining: 3, total: 4 }).asRaw();
     const subject = /^Subject: (.*)$/m.exec(raw)?.[1] ?? '';
     const readable = subject.startsWith('=?utf-8?B?') ? atob(subject.slice(10, -2)) : subject;
-    expect(readable).toBe('New reservation: The Half (Jane Smith)');
+    expect(readable).toBe('New reservation: Half cow, Spring beef (Jane Smith)');
+    expect(raw).toContain('Size: Half cow');
     expect(raw).toContain('Phone: 502 555 0142');
-    expect(raw).toContain('Left on this listing: 3 of 4');
+    expect(raw).toContain('Left on this listing: 3 of 4 quarters');
   });
 });

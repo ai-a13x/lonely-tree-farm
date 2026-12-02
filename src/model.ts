@@ -1,5 +1,11 @@
 export type Kind = 'reservation' | 'waitlist';
 export type Status = 'open' | 'collected' | 'cancelled';
+export type Size = 'whole' | 'half' | 'quarter';
+
+/** Stock is counted in quarters of a cow. */
+export const QUARTERS: Record<Size, number> = { whole: 4, half: 2, quarter: 1 };
+export const SIZE_LABEL: Record<Size, string> = { whole: 'Whole cow', half: 'Half cow', quarter: 'Quarter cow' };
+export const isSize = (v: unknown): v is Size => typeof v === 'string' && Object.hasOwn(QUARTERS, v);
 
 export interface Listing {
   id: number;
@@ -19,6 +25,8 @@ export interface Reservation {
   listing_id: number;
   kind: Kind;
   status: Status;
+  /** null on reservations made before buyers picked a size; those count as one unit. */
+  size: Size | null;
   name: string;
   phone: string;
   email: string;
@@ -49,6 +57,7 @@ const oneLine = (v: unknown, max: number): string | undefined => {
 
 export interface ReserveInput {
   listing_id: number;
+  size: Size;
   name: string;
   phone: string;
   email: string;
@@ -65,6 +74,8 @@ export function parseReserve(raw: unknown): Parsed<ReserveInput> {
   const b = raw as Record<string, unknown>;
   const listing_id = b.listing_id;
   if (!Number.isInteger(listing_id) || (listing_id as number) < 1) return fail('Pick a share to reserve');
+  const size = b.size;
+  if (!isSize(size)) return fail('Pick a whole, half or quarter');
   const name = oneLine(b.name, 100);
   if (!name) return fail('Please enter your name');
   const phone = oneLine(b.phone, 40);
@@ -76,7 +87,7 @@ export function parseReserve(raw: unknown): Parsed<ReserveInput> {
   const noteRaw = b.note ?? '';
   const note = typeof noteRaw === 'string' ? noteRaw.trim() : undefined;
   if (note === undefined || note.length > 1000) return fail('Note is too long');
-  return { ok: true, value: { listing_id: listing_id as number, name, phone, email, note } };
+  return { ok: true, value: { listing_id: listing_id as number, size, name, phone, email, note } };
 }
 
 const text = (max: number) => (v: unknown) => oneLine(v, max);

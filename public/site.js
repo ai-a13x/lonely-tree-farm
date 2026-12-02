@@ -6,6 +6,17 @@ const errorBox = document.getElementById('reserve-error');
 const submit = document.getElementById('reserve-submit');
 let current = null;
 
+// Stock is counted in quarters of a cow.
+const QUARTERS = { whole: 4, half: 2, quarter: 1 };
+
+function cowsLeft(q) {
+  const whole = Math.floor(q / 4);
+  const part = ['', '¼', '½', '¾'][q % 4];
+  if (q === 0) return 'None';
+  if (whole === 0) return part + ' cow';
+  return whole + part + (q === 4 ? ' cow' : ' cows');
+}
+
 function el(tag, attrs, ...kids) {
   const node = document.createElement(tag);
   Object.assign(node, attrs);
@@ -19,13 +30,13 @@ function card(l) {
   const row = (term, value) => dl.append(el('dt', {}, term), el('dd', {}, value));
   if (l.ready) row('Ready', l.ready);
   row('Price', l.price || 'Ask Alex');
-  row('Left', soldOut ? 'None' : l.remaining + (l.remaining === 1 ? ' share' : ' shares'));
-  const button = el('button', { type: 'button', className: soldOut ? 'btn btn-outline' : 'btn btn-red' }, soldOut ? 'Join the waiting list' : 'Reserve this share');
+  row('Left', soldOut ? 'None' : l.remaining + (l.remaining === 1 ? ' quarter' : ' quarters'));
+  const button = el('button', { type: 'button', className: soldOut ? 'btn btn-outline' : 'btn btn-red' }, soldOut ? 'Join the waiting list' : 'Reserve yours');
   button.addEventListener('click', () => openDialog(l));
   return el('article', { className: 'card' },
     el('div', { className: 'card-head' },
       el('h3', {}, l.name),
-      el('span', { className: soldOut ? 'status gone' : 'status' }, soldOut ? 'Spoken for' : l.remaining + ' of ' + l.total + ' left')),
+      el('span', { className: soldOut ? 'status gone' : 'status' }, soldOut ? 'Spoken for' : cowsLeft(l.remaining) + ' left')),
     ...(l.blurb ? [el('p', {}, l.blurb)] : []),
     dl,
     button);
@@ -42,10 +53,24 @@ async function loadListings() {
   }
 }
 
+function waitlistOnly(size) {
+  return QUARTERS[size] > current.remaining;
+}
+
+function updateSubmit() {
+  const size = form.size.value;
+  const soldOut = current.remaining < 1;
+  submit.textContent = soldOut || (size && waitlistOnly(size)) ? 'Join the list' : 'Reserve';
+}
+
 function openDialog(l) {
   current = l;
   const soldOut = l.remaining < 1;
   form.reset();
+  for (const size of Object.keys(QUARTERS)) {
+    document.getElementById('size-' + size + '-note').textContent =
+      !soldOut && waitlistOnly(size) ? 'Not enough left. Pick this to join the waiting list.' : '';
+  }
   form.hidden = false;
   done.hidden = true;
   errorBox.textContent = '';
@@ -54,14 +79,19 @@ function openDialog(l) {
   document.getElementById('reserve-intro').textContent = soldOut
     ? "This batch is spoken for. Leave your details and Alex will call when the next one is ready."
     : 'Nothing to pay now. Alex will call to agree price, cuts and collection.';
-  submit.textContent = soldOut ? 'Join the list' : 'Reserve';
+  updateSubmit();
   dialog.showModal();
-  document.getElementById('f-name').focus();
+  form.querySelector('input[name=size]').focus();
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
+  if (!data.size) {
+    errorBox.textContent = 'Please pick a whole, half or quarter.';
+    form.querySelector('input[name=size]').focus();
+    return;
+  }
   if (!data.name.trim() || !data.phone.trim()) {
     errorBox.textContent = 'Please enter your name and a phone number.';
     (data.name.trim() ? form.phone : form.name).focus();
@@ -82,7 +112,7 @@ form.addEventListener('submit', async (e) => {
     const text = document.getElementById('reserve-done-text');
     text.textContent = body.kind === 'waitlist'
       ? "You're on the list. Alex will call when the next batch is ready."
-      : "It's held for you. Alex will call you to sort price, cuts and collection.";
+      : 'Your ' + data.size + " cow is held for you. Alex will call you to sort price, cuts and collection.";
     text.focus();
     loadListings();
   } catch (err) {
@@ -91,6 +121,7 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
+form.addEventListener('change', (e) => { if (e.target.name === 'size') updateSubmit(); });
 document.getElementById('reserve-cancel').addEventListener('click', () => dialog.close());
 document.getElementById('reserve-close').addEventListener('click', () => dialog.close());
 

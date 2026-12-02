@@ -1,7 +1,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import { createMimeMessage } from 'mimetext/browser';
 import type { Env } from './env';
-import type { Kind, ReserveInput } from './model';
+import { SIZE_LABEL, type Kind, type ReserveInput } from './model';
 
 const FROM = 'reservations@lonelytreefarm.com';
 
@@ -12,7 +12,7 @@ interface ListingStock {
 }
 
 export function buildAlert(to: string, input: ReserveInput, kind: Kind, listing: ListingStock | null) {
-  const what = listing?.name ?? `Listing ${input.listing_id}`;
+  const what = `${SIZE_LABEL[input.size]}, ${listing?.name ?? `listing ${input.listing_id}`}`;
   const label = kind === 'reservation' ? 'New reservation' : 'New waiting list sign-up';
   const msg = createMimeMessage();
   msg.setSender({ name: 'Lonely Tree Farm', addr: FROM });
@@ -23,12 +23,13 @@ export function buildAlert(to: string, input: ReserveInput, kind: Kind, listing:
     data: [
       `${label}: ${what}`,
       '',
+      `Size: ${SIZE_LABEL[input.size]}`,
       `Name: ${input.name}`,
       `Phone: ${input.phone}`,
       `Email: ${input.email || '(none)'}`,
       `Note: ${input.note || '(none)'}`,
       '',
-      listing ? `Left on this listing: ${listing.remaining} of ${listing.total}` : '',
+      listing ? `Left on this listing: ${listing.remaining} of ${listing.total} quarters` : '',
     ].join('\n'),
   });
   return msg;

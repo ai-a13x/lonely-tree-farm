@@ -1,14 +1,15 @@
 # Lonely Tree Farm
 
-Website for lonelytreefarm.com. Buyers reserve a half or quarter cow online. No payment happens on the site: Alex calls to agree price, cuts and collection. One Cloudflare Worker serves the static site, a small JSON API and the admin page, with a D1 database.
+Website for lonelytreefarm.com. Buyers reserve a whole, half or quarter cow online. No payment happens on the site: Alex calls to agree price, cuts and collection. One Cloudflare Worker serves the static site, a small JSON API and the admin page, with a D1 database.
 
 ## How the admin works
 
 Alex opens `/admin`, signed in through Cloudflare Access. From there he can:
 
-- Tap - or + to change how many shares are left on a listing.
+- Stock is counted in quarters of a cow: a listing of 2 cows has 8 quarters. A buyer who picks a whole cow takes 4, a half takes 2, a quarter takes 1. If not enough is left for the size they pick, they go on the waiting list instead.
+- Tap - or + to change how many quarters are left on a listing.
 - Edit a listing (name, description, ready date, price, totals, order), hide or show it, or add a new one. An empty price shows "Ask Alex" on the site.
-- See every reservation with the buyer's phone (tap to call), email and note, then mark it collected or cancel it. Cancelling a reservation puts the share back on sale. Waiting list entries never change stock.
+- See every reservation with the buyer's phone (tap to call), email and note, and the size they picked, then mark it collected or cancel it. Cancelling a reservation puts its quarters back on sale. Waiting list entries never change stock.
 
 Each new reservation or waiting list sign-up also emails an alert to the address in the `ALERT_TO` secret.
 
