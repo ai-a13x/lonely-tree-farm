@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How the farm website works | Lonely Tree Farm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1E6D0;--card:#FAF3E4;--ink:#1C1A17;--red:#9E2A1F;--mustard:#E3A92B;--muted:#5B5348;
+  --slab:'Alfa Slab One',Georgia,serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.55 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+a{color:var(--red);font-weight:600}
+header{background:var(--ink);color:var(--mustard);padding:20px 16px}
+header h1{margin:0;font:26px/1.15 var(--slab)}
+header p{margin:6px 0 0;color:var(--paper);font-size:17px}
+main{max-width:680px;margin:0 auto;padding:8px 16px 64px}
+h2{margin:44px 0 10px;font:28px/1.15 var(--slab);color:var(--red)}
+h2 span{display:inline-block;min-width:1.4em;color:var(--ink)}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 14px;padding-left:1.3em}
+li{margin:0 0 8px}
+strong{font-weight:600}
+.btn{display:inline-block;font:700 20px var(--cond);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 22px;background:var(--red);color:var(--paper);border:3px solid var(--red)}
+.shot{display:block;width:100%;max-width:375px;height:auto;margin:8px 0 18px;border:3px solid var(--ink);background:#fff}
+.tip{background:var(--card);border-left:6px solid var(--mustard);padding:12px 16px;margin:0 0 16px}
+.email{background:#fff;border:3px solid var(--ink);padding:14px 16px;margin:8px 0 18px;font:16px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.email b{font:600 17px Barlow,system-ui,sans-serif}
+.label{font:700 15px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>How the farm website works</h1>
+  <p>Everything you need to run lonelytreefarm.com. Keep this page bookmarked.</p>
+</header>
+<main>
+  <p>People reserve a half or quarter on the website. Nobody pays online. You get an email, you call them, and you sort out price, cuts and collection on the phone, the same as always.</p>
+  <p><a class="btn" href="/admin">Open the admin page</a></p>
+
+  <h2><span>1</span>Signing in</h2>
+  <ol>
+    <li>Go to <strong>lonelytreefarm.com/admin</strong>.</li>
+    <li>Type <strong>lonelytreefarm27@gmail.com</strong> in the Email box and press <strong>Send login code</strong>. Ignore the Cloudflare button above it.</li>
+    <li>Check that Gmail inbox for an email with a 6-digit code. Type the code in.</li>
+  </ol>
+  <img class="shot" src="/admin/img/guide-signin.jpg" width="750" height="920" alt="The sign-in screen with an Email box and a Send login code button">
+  <p class="tip">You stay signed in on that phone for a while. When it asks again, just get a new code. Only the farm Gmail can sign in, plus Alex in London as a backup.</p>
+
+  <h2><span>2</span>Putting shares on the website</h2>
+  <p>Each thing you sell, like "The Half" or "The Quarter", is a <strong>listing</strong>. To add one, open <strong>Add a listing</strong> under Stock and fill in:</p>
+  <ul>
+    <li><strong>Name:</strong> what people are buying, e.g. The Half.</li>
+    <li><strong>Description:</strong> a line about it (optional).</li>
+    <li><strong>Ready:</strong> when it'll be ready, e.g. March 2027.</li>
+    <li><strong>Price:</strong> e.g. $5.50/lb hanging weight. Leave it empty and the website says "Ask Alex".</li>
+    <li><strong>Total shares:</strong> how many you have, e.g. 4.</li>
+  </ul>
+  <p>Press <strong>Add listing</strong> and it's on the website straight away.</p>
+  <img class="shot" src="/admin/img/guide-stock.jpg" width="750" height="640" alt="A listing on the admin page with minus and plus buttons around the number of shares left">
+
+  <h2><span>3</span>Changing how many are left</h2>
+  <p>Use the big <strong>−</strong> and <strong>+</strong> buttons. The website updates instantly.</p>
+  <ul>
+    <li>You don't need to press − when someone reserves online. The website takes one off for you.</li>
+    <li>Use − when you sell one another way, like over the phone or in person.</li>
+    <li>When it hits 0 the website says <strong>Spoken for</strong>, and people can join a waiting list instead.</li>
+  </ul>
+  <p><strong>Edit details</strong> changes the name, price or dates. <strong>Hide from website</strong> takes a listing down without deleting it. Press <strong>Show on website</strong> to bring it back.</p>
+
+  <h2><span>4</span>When someone reserves</h2>
+  <p>You get an email to the farm Gmail straight away, like this:</p>
+  <div class="email"><b>New reservation: The Half (Jane Smith)</b>
+
+New reservation: The Half
+
+Name: Jane Smith
+Phone: 502 555 0142
+Email: jane@example.com
+Note: Saturdays are best
+
+Left on this listing: 3 of 4</div>
+  <p>The share is held for them. <strong>Call them</strong> to agree the price, the cuts and when they'll collect. Their phone number is in the email and on the admin page, and you can tap it to call.</p>
+  <p>If the email says <strong>New waiting list sign-up</strong>, they asked for something that's sold out. Call them when the next batch is ready.</p>
+
+  <h2><span>5</span>Keeping track of bookings</h2>
+  <p>Every booking is under <strong>Reservations</strong> on the admin page, newest first.</p>
+  <img class="shot" src="/admin/img/guide-booking.jpg" width="750" height="535" alt="A reservation on the admin page with Mark collected and Cancel buttons">
+  <ul>
+    <li><strong>Mark collected</strong> once they've picked up their beef. It moves to the Finished list.</li>
+    <li><strong>Cancel</strong> if they back out. The share goes back on the website for someone else.</li>
+  </ul>
+
+  <h2><span>Stuck?</span></h2>
+  <p>If something looks wrong, or you want new photos or wording on the website, message Alex in London. He looks after the technical side, so you never need to.</p>
+</main>
+</body>
+</html>
