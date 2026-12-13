@@ -59,7 +59,10 @@ h1,h2,h3{font-weight:400}
 .roster{list-style:none;margin:0;padding:0}
 .roster li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #4A443B}
 .roster li span:first-child{font:700 28px var(--cond);text-transform:uppercase}
-.family-text .amy{display:block;width:100%;height:auto;margin-top:40px;border:6px solid var(--paper);transform:rotate(1deg)}
+.snaps{display:grid;grid-template-columns:5fr 3fr;gap:16px;align-items:center;margin-top:40px}
+.snaps img{display:block;width:100%;height:auto;border:6px solid var(--paper)}
+.snaps .amy{transform:rotate(1deg)}
+.snaps .morgan{transform:rotate(-1.5deg)}
 .roster li span:last-child{font-size:17px;color:#CFC3AD;align-self:center;text-align:right}
 
 .available{padding-top:104px;padding-bottom:88px}
